@@ -7,7 +7,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <dirent.h>
-#include <sys/stat.h>
 #include <sys/types.h>
 #define BIN_DIM 256
 #define BUFFERSIZE 4096
@@ -49,18 +48,18 @@ void checkResult(unsigned long long *hostRef, unsigned long long *gpuRef, const 
 
 // Kernel
 __global__ void countCharOnGPU(char *file, unsigned long long *bin, long int size){
-    unsigned int ix = threadIdx.x + blockIdx.x * blockDim.x; 
+    unsigned long long ix = threadIdx.x + (unsigned long long)blockIdx.x * blockDim.x; 
    
 
     if (ix < size){
-        unsigned int idx = ix; // unsigned int idx = iy * W + ix;
+        unsigned long long idx = ix; // unsigned int idx = iy * W + ix;
         atomicAdd(&bin[(unsigned char)file[idx]], 1ULL);
     } 
 }
 
 // Host function for char histogram
 void countCharOnCPU(char *file, unsigned long long  *bin, long int size) {
-  for (int i = 0; i < size; i++) {  
+  for (long int i = 0; i < size; i++) {  
       bin[(unsigned char)file[i]]++;
   }
 }
@@ -83,9 +82,8 @@ int main(int argc, char **argv) {
     long int file_size ;
     char *file_host;
     unsigned long long *gpuRef, *hostRef;
-    int nread, index;
-
-
+    int nread;
+    long int index;
 
 
 
@@ -150,6 +148,11 @@ int main(int argc, char **argv) {
     //int block_dim_y = atoi(argv[2]);
 
     dir = opendir(dirname);
+    if (dir == NULL) {
+        perror("Error opening directory");
+        fclose(csv_file);
+        return 1;
+    }
     while((dd = readdir(dir)) != NULL){
         
         if(!strcmp(dd->d_name,".") || !strcmp(dd->d_name,"..")) continue;
@@ -167,10 +170,13 @@ int main(int argc, char **argv) {
         }
 
        
-
         
         struct stat info;
-        if (stat(path, &info) != 0) perror("stat() error");
+        if (stat(path, &info) != 0) {
+            perror("stat() error");
+            close(fptr);
+            continue;
+        }
         else file_size = (long int) info.st_size;
 
         
@@ -205,6 +211,7 @@ int main(int argc, char **argv) {
         char *d_file;
         CHECK(cudaMalloc((void **)&d_bin, BIN_DIM*sizeof(unsigned long long)));
         CHECK(cudaMalloc((void **)&d_file, file_size * sizeof(char)));
+        CHECK(cudaMemset(d_bin, 0, BIN_DIM * sizeof(unsigned long long)));
 
 
         double tH2D_start = cpuSecond();
@@ -215,9 +222,6 @@ int main(int argc, char **argv) {
         dim3 block, grid;
         block = dim3(block_dim_x);
         grid = dim3((file_size + block.x - 1) / block.x);
-
-
-
 
 
         //Lauch CPU function
@@ -232,9 +236,7 @@ int main(int argc, char **argv) {
         CHECK(cudaDeviceSynchronize());
         double tKernel = cpuSecond() - tKernel_start;
     
-        CHECK(cudaDeviceSynchronize());
-
-
+        
 
         // Copy kernel result from device to host
         double tD2H_start = cpuSecond();
@@ -254,11 +256,7 @@ int main(int argc, char **argv) {
         // Free host memory
         free(file_host);
         free(gpuRef);
-        free(hostRef);
-
-        // Reset CUDA device
-        CHECK(cudaDeviceReset()); 
-        
+        free(hostRef); 
 
     }
     closedir(dir);
@@ -268,16 +266,3 @@ int main(int argc, char **argv) {
     CHECK(cudaDeviceReset());
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

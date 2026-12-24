@@ -24,16 +24,27 @@ from datasets import load_dataset
 OUT_DIR = "data"
 DATASET = "wikimedia/wikipedia"
 SNAPSHOT = "20231101.en"                          # English snapshot, Nov 1 2023
-SIZES = [4 * 1024 * 4**i for i in range(10)]      # 4 KB, 16 KB, ... 1 GB (x4 each step)
-FULL_SIZE = SIZES[-1]                             # 1 GB: the file that is downloaded
+
+# x4 steps up to 1 GB, then fine 0.1 GB steps near the GPU's memory ceiling
+# so you can find exactly where it stops fitting. All sizes must be ints.
+SIZES = [4 * 1024 * 4**i for i in range(10)] + [
+    int(1.5 * 1024**3),   # 1.5 GB
+    int(1.6 * 1024**3),   # 1.6 GB
+    int(1.7 * 1024**3),   # 1.7 GB
+    int(1.8 * 1024**3),   # 1.8 GB
+]
+SIZES = sorted(set(SIZES))                        # dedupe, keep increasing order
+FULL_SIZE = SIZES[-1]                             # largest file: the one downloaded
 REPORT_EVERY = 50 * 1024**2                       # progress line every 50 MB
 CHUNK = 16 * 1024**2                              # copy buffer for the smaller files
 
 
 def label(n):
-    """Human-readable size used in file names, e.g. 4096 -> '4KB'."""
+    """Human-readable size used in file names, e.g. 4096 -> '4KB'.
+    One decimal place for GB so 1GB and 1.5GB never collide."""
     if n >= 1024**3:
-        return f"{n // 1024**3}GB"
+        gb = n / 1024**3
+        return f"{gb:.0f}GB" if gb == int(gb) else f"{gb:.1f}GB"
     if n >= 1024**2:
         return f"{n // 1024**2}MB"
     return f"{n // 1024}KB"

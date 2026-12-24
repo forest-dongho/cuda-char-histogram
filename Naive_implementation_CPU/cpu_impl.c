@@ -19,7 +19,7 @@ double cpuSecond() {
 }
 
 int main() {
-    // Start timing right away
+    
     double iStart = cpuSecond();
     int fptr;
 
