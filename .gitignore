@@ -8,9 +8,11 @@ Results_naive_version_GPU/
 results_gpu_normal_data/
 HeavyData/
 HeavyDataUniformi/
-    
+*.csv
 *opt
 *rep
 *.nsys-rep
 *.qdrep
 *.sqlite
+
+perf_analysis_on_var_data/scaling_analysis
