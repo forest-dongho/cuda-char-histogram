@@ -153,10 +153,14 @@ int main(int argc, char **argv) {
     CHECK(cudaMemcpy(d_file, file_host, file_size * sizeof(char), cudaMemcpyHostToDevice));
    
 
-    // Define grid and block dimensions 
+
+    // Define grid and block dimensions
     dim3 block, grid;
     block = dim3(block_dim_x);
-    grid = dim3((file_size + block.x - 1) / block.x);
+    long int numBlocks = (file_size + block.x - 1) / block.x;
+    long int maxBlocks = deviceProp.multiProcessorCount * 32;
+    if (numBlocks > maxBlocks) numBlocks = maxBlocks;
+    grid = dim3(numBlocks);
 
     //Lauch CPU function
    
