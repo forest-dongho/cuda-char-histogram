@@ -101,7 +101,7 @@ int main(int argc, char **argv) {
 
 
     // Kernel launched with 256 threads per block 
-    // so that the maximum of blocks per SM is 16 with 1536 threads per SM
+    
     int block_dim_x = 256;
     
 
