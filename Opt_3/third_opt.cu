@@ -67,7 +67,7 @@ __global__ void countCharOnGPU(char *file, unsigned long long *bin, long int siz
 
 // Host function for char histogram
 void countCharOnCPU(char *file, unsigned long long  *bin, long int size) {
-  for (long int i = 0; i < size; i++) {  
+  for (int i = 0; i < size; i++) {  
       bin[(unsigned char)file[i]]++;
   }
 }
@@ -82,8 +82,7 @@ int main(int argc, char **argv) {
     long int file_size ;
     char *file_host;
     unsigned long long *gpuRef, *hostRef;
-    int nread;
-    long int index;
+    int nread, index;
 
 
     
@@ -110,9 +109,9 @@ int main(int argc, char **argv) {
 
 
     // Kernel launched with 256 threads per block 
-    // so that the maximum of blocks per SM is 16 with 1536 threads per SM
+    
     int block_dim_x = 256;
-    //int block_dim_y = atoi(argv[2]);
+    
 
 
     fptr = open(filename, O_RDONLY);
@@ -157,10 +156,7 @@ int main(int argc, char **argv) {
     // Define grid and block dimensions 
     dim3 block, grid;
     block = dim3(block_dim_x);
-    long int numBlocks = (file_size + block.x - 1) / block.x;
-    long int maxBlocks = deviceProp.multiProcessorCount * 32;
-    if (numBlocks > maxBlocks) numBlocks = maxBlocks;
-    grid = dim3(numBlocks);
+    grid = dim3((file_size + block.x - 1) / block.x);
 
     //Lauch CPU function
    
