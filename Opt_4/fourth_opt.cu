@@ -196,7 +196,7 @@ int main(int argc, char **argv) {
     // Free host memory
     //free(file_host);
     // Free della memoria Pinned
-    CHECK(cudaFreeHost(file_host))
+    CHECK(cudaFreeHost(file_host));
     free(gpuRef);
     free(hostRef);
 
