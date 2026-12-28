@@ -8,10 +8,9 @@ Results_naive_version_GPU/
 results_gpu_normal_data/
 HeavyData/
 HeavyDataUniformi/
-Opt_2/*rep
-Opt_2/*.sqlite
-Opt_3/*rep
-Opt_3/*.sqlite
-Opt_1/*rep
-Opt_1/*.sqlite
-Opt*/*opt
+    
+*opt
+*rep
+*.nsys-rep
+*.qdrep
+*.sqlite
