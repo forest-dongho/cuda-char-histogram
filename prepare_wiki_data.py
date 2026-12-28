@@ -18,7 +18,7 @@ import os
 import sys
 import time
 
-from datasets import load_dataset
+from datasets import load_dataset # type: ignore
 
 # ---------------------------------------------------------------- settings
 OUT_DIR = "data"
