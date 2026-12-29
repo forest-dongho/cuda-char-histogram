@@ -1,0 +1,80 @@
+FILE: ../data/wiki_64KB.txt
+==PROF== Connected to process 59207 (/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/scaling_analysis)
+/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/./scaling_analysis starting...
+Using Device 0: NVIDIA GeForce MX570 A
+Memory allocated!Verification successfull: GPU results match CPU result!
+
+CSV,65536,0.000295,0.000122,0.521306,0.000039
+==PROF== Disconnected from process 59207
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","59207","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.6","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","7.55"
+"0","59207","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum","","0"
+"0","59207","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum","","0"
+"0","59207","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.6","Command line profiler metrics","lts__throughput.avg.pct_of_peak_sustained_elapsed","%","34.15"
+"0","59207","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.6","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","18.95"
+"0","59207","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.6","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","79.30"
+"0","59207","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(256, 1, 1)","0","8.6","Command line profiler metrics","smsp__inst_executed.avg.per_cycle_active","inst/cycle","0.19"
+FILE: ../data/wiki_1MB.txt
+==PROF== Connected to process 59245 (/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/scaling_analysis)
+/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/./scaling_analysis starting...
+Using Device 0: NVIDIA GeForce MX570 A
+Memory allocated!Verification successfull: GPU results match CPU result!
+
+CSV,1048576,0.003720,0.000221,0.470636,0.000044
+==PROF== Disconnected from process 59245
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","59245","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","32.96"
+"0","59245","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum","","175"
+"0","59245","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum","","2"
+"0","59245","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","lts__throughput.avg.pct_of_peak_sustained_elapsed","%","28.56"
+"0","59245","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","32.34"
+"0","59245","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","92.22"
+"0","59245","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","smsp__inst_executed.avg.per_cycle_active","inst/cycle","0.22"
+FILE: ../data/wiki_64MB.txt
+==PROF== Connected to process 59274 (/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/scaling_analysis)
+/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/./scaling_analysis starting...
+Using Device 0: NVIDIA GeForce MX570 A
+Memory allocated!Verification successfull: GPU results match CPU result!
+
+CSV,67108864,0.076180,0.010789,0.565400,0.000068
+==PROF== Disconnected from process 59274
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","59274","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","43.70"
+"0","59274","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum","","96"
+"0","59274","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum","","95"
+"0","59274","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","lts__throughput.avg.pct_of_peak_sustained_elapsed","%","21.06"
+"0","59274","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","39.34"
+"0","59274","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","96.84"
+"0","59274","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","smsp__inst_executed.avg.per_cycle_active","inst/cycle","0.24"
+FILE: ../data/wiki_256MB.txt
+==PROF== Connected to process 59322 (/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/scaling_analysis)
+/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/./scaling_analysis starting...
+Using Device 0: NVIDIA GeForce MX570 A
+Memory allocated!Verification successfull: GPU results match CPU result!
+
+CSV,268435456,0.305382,0.043562,0.756313,0.000046
+==PROF== Disconnected from process 59322
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","59322","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","43.18"
+"0","59322","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum","","73"
+"0","59322","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum","","84"
+"0","59322","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","lts__throughput.avg.pct_of_peak_sustained_elapsed","%","20.62"
+"0","59322","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","38.85"
+"0","59322","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","95.91"
+"0","59322","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","smsp__inst_executed.avg.per_cycle_active","inst/cycle","0.24"
+FILE: ../datiUniformi/uniform_64MB.txt
+==PROF== Connected to process 59359 (/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/scaling_analysis)
+/home/ed/Desktop/cuda-char-histogram/perf_analysis_on_var_data/./scaling_analysis starting...
+Using Device 0: NVIDIA GeForce MX570 A
+Memory allocated!Verification successfull: GPU results match CPU result!
+
+CSV,67108864,0.061097,0.010790,0.560686,0.000069
+==PROF== Disconnected from process 59359
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","59359","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","dram__throughput.avg.pct_of_peak_sustained_elapsed","%","43.60"
+"0","59359","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum","","87"
+"0","59359","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum","","73"
+"0","59359","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","lts__throughput.avg.pct_of_peak_sustained_elapsed","%","21.03"
+"0","59359","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__throughput.avg.pct_of_peak_sustained_elapsed","%","39.26"
+"0","59359","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","sm__warps_active.avg.pct_of_peak_sustained_active","%","95.77"
+"0","59359","scaling_analysis","127.0.0.1","countCharOnGPU(char *, unsigned long long *, long)","1","7","(256, 1, 1)","(512, 1, 1)","0","8.6","Command line profiler metrics","smsp__inst_executed.avg.per_cycle_active","inst/cycle","0.24"
