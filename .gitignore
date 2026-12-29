@@ -8,7 +8,6 @@ Results_naive_version_GPU/
 results_gpu_normal_data/
 HeavyData/
 HeavyDataUniformi/
-*.csv
 *opt
 *rep
 *.nsys-rep
