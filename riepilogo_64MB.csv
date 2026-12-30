@@ -1,0 +1,7 @@
+version,tCPU_ms,H2D_ms,Kernel_ms,D2H_ms,TotalGPU_ms
+cpu_impl,50.326,0,0,0,0
+gpu_impl,0,11.875,57.760,0.002,69.637
+first_opt,0,11.846,55.090,0.002,66.938
+second_opt,0,11.890,4.638,0.002,16.530
+third_opt,0,11.988,1.310,0.002,13.300
+fourth_opt,0,10.817,1.332,0.002,12.151
