@@ -13,5 +13,6 @@ HeavyDataUniformi/
 *.nsys-rep
 *.qdrep
 *.sqlite
+*impl
 
 perf_analysis_on_var_data/scaling_analysis
