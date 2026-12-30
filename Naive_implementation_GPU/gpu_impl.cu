@@ -6,7 +6,6 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
-#include <sys/stat.h>
 #include <sys/types.h>
 #define BIN_DIM 256
 #define BUFFERSIZE 4096
@@ -43,7 +42,7 @@ void checkResult(unsigned long long *hostRef, unsigned long long *gpuRef, const 
             
         }
     }
-    if (match) printf("Verification successfull: GPU results match CPU result!\n\n");
+    if (match) printf("Verification successful: GPU results match CPU result!\n\n");
 }
 
 // Kernel
@@ -52,14 +51,13 @@ __global__ void countCharOnGPU(char *file, unsigned long long *bin, long int siz
    
 
     if (ix < size){
-        unsigned int idx = ix; // unsigned int idx = iy * W + ix;
-        atomicAdd(&bin[(unsigned char)file[idx]], 1ULL);
+        atomicAdd(&bin[(unsigned char)file[ix]], 1ULL);
     } 
 }
 
 // Host function for char histogram
 void countCharOnCPU(char *file, unsigned long long  *bin, long int size) {
-  for (int i = 0; i < size; i++) {  
+  for (long int i = 0; i < size; i++) {  
       bin[(unsigned char)file[i]]++;
   }
 }
@@ -74,7 +72,8 @@ int main(int argc, char **argv) {
     long int file_size ;
     char *file_host;
     unsigned long long *gpuRef, *hostRef;
-    int nread, index;
+    int nread;
+    long int index;
 
 
     
@@ -85,7 +84,10 @@ int main(int argc, char **argv) {
     strcpy(filename, argv[1]);
 
     struct stat info;
-    if (stat(filename, &info) != 0) perror("stat() error");
+    if (stat(filename, &info) != 0) {
+        perror("stat() error");
+        return 1;
+    }
     else file_size = (long int) info.st_size;
 
 
@@ -138,6 +140,7 @@ int main(int argc, char **argv) {
     CHECK(cudaMalloc((void **)&d_bin, BIN_DIM*sizeof(unsigned long long)));
     CHECK(cudaMalloc((void **)&d_file, file_size * sizeof(char)));
 
+    CHECK(cudaMemset(d_bin, 0, BIN_DIM * sizeof(unsigned long long)));
     CHECK(cudaMemcpy(d_file, file_host, file_size * sizeof(char), cudaMemcpyHostToDevice));
    
 
@@ -180,15 +183,3 @@ int main(int argc, char **argv) {
     return 0;
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
